@@ -40,7 +40,7 @@
     }
   },
   "devDependencies": {
-    "@types/node": "26.6.10",
+    "@types/node": "26.6.11",
     "@vitest/coverage-v8": "5.1.2",
     "msw": "3.0.7",
     "tsdown": "0.23.7",
