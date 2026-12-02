@@ -53,13 +53,6 @@ const AUTH_RESPONSE = {
   },
 }
 
-/** Wraps a WebviewNovel-shaped object literal in the HTML pixiv's WebView page embeds it in. */
-function webviewNovelHtml(novel: Record<string, unknown>): string {
-  return `<html><body><script>pixiv.context.novel = {novel: ${JSON.stringify(
-    novel
-  )}, isOwnWork: false, isMuteAll: false}</script></body></html>`
-}
-
 const WEBVIEW_NOVEL = {
   id: '100',
   title: 'Test Novel',
@@ -77,6 +70,13 @@ const WEBVIEW_NOVEL = {
   series_navigation: {},
   ai_type: 0,
   is_original: false,
+}
+
+/** Wraps a WebviewNovel-shaped object literal in the HTML pixiv's WebView page embeds it in. */
+function webviewNovelHtml(): string {
+  return `<html><body><script>pixiv.context.novel = {novel: ${JSON.stringify(
+    WEBVIEW_NOVEL
+  )}, isOwnWork: false, isMuteAll: false}</script></body></html>`
 }
 
 describe('novels.detail()', () => {
@@ -739,7 +739,7 @@ describe('novels.text()', () => {
       http.post('https://oauth.secure.pixiv.net/auth/token', () =>
         HttpResponse.json(AUTH_RESPONSE)
       ),
-      mockNovelText(webviewNovelHtml(WEBVIEW_NOVEL))
+      mockNovelText(webviewNovelHtml())
     )
     const client = await PixivClient.of('test-refresh-token')
     const result = await client.novels.text({ novelId: 100 })
@@ -759,7 +759,7 @@ describe('novels.text()', () => {
       ),
       http.get('https://app-api.pixiv.net/webview/v2/novel', ({ request }) => {
         capturedUrl = request.url
-        return HttpResponse.text(webviewNovelHtml(WEBVIEW_NOVEL))
+        return HttpResponse.text(webviewNovelHtml())
       })
     )
     const client = await PixivClient.of('test-refresh-token')

@@ -44,7 +44,7 @@ vi.mock('mysql2/promise', () => ({
 // ---------------------------------------------------------------------------
 
 /** Minimal valid ResponseRecord fixture. */
-function makeRecord(overrides: Partial<ResponseRecord> = {}): ResponseRecord {
+function makeRecord(): ResponseRecord {
   return {
     method: 'GET',
     endpoint: '/v1/illust/detail',
@@ -55,7 +55,6 @@ function makeRecord(overrides: Partial<ResponseRecord> = {}): ResponseRecord {
     statusCode: 200,
     responseHeaders: '{"content-type":"application/json"}',
     responseBody: '{"illust":{}}',
-    ...overrides,
   }
 }
 

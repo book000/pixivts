@@ -128,7 +128,7 @@ describe('AuthManager.refresh() failure', () => {
   it('replaces control characters in code and body', async () => {
     const e = (await refreshWith(
       400,
-      JSON.stringify({ error: 'invalid_grant\n[ERROR] forged\u001B[31m\u0000' })
+      JSON.stringify({ error: 'invalid_grant\n[ERROR] forged\x1B[31m\0' })
     ).catch((error: unknown) => error)) as PixivAuthError
     expect(e.code).toBe('invalid_grant [ERROR] forged [31m ')
     expect(e.message).toBe(
