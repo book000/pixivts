@@ -21,7 +21,7 @@
     "conventional-changelog-conventionalcommits": "9.3.1",
     "eslint": "10.16.0",
     "eslint-plugin-jsdoc": "65.6.3",
-    "prettier": "3.10.1",
+    "prettier": "3.10.2",
     "rimraf": "6.1.4",
     "semantic-release": "26.0.1",
     "typescript": "6.0.3",
