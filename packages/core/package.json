@@ -42,7 +42,7 @@
   "devDependencies": {
     "@types/node": "26.6.11",
     "@vitest/coverage-v8": "5.1.2",
-    "msw": "3.0.9",
+    "msw": "3.0.10",
     "tsdown": "0.23.8",
     "typedoc": "0.28.20",
     "typescript": "6.0.3",
