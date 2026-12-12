@@ -265,10 +265,10 @@ importers:
         version: link:../core
       drizzle-orm:
         specifier: 0.45.4
-        version: 0.45.4(patch_hash=9dd615b3fc671f6c630ff3b1b92da947f57e59e4c371bf2d416f57db794b07fd)(mysql2@3.25.0(@types/node@26.6.11))
+        version: 0.45.4(patch_hash=9dd615b3fc671f6c630ff3b1b92da947f57e59e4c371bf2d416f57db794b07fd)(mysql2@3.26.4(@types/node@26.6.11))
       mysql2:
-        specifier: 3.25.0
-        version: 3.25.0(@types/node@26.6.11)
+        specifier: 3.26.4
+        version: 3.26.4(@types/node@26.6.11)
     devDependencies:
       '@types/node':
         specifier: 26.6.11
@@ -2776,8 +2776,8 @@ packages:
     resolution: {integrity: sha512-dkEJPVvun4FryqBmZ5KhDo0K9iDXAwn08tMLDinNdRBNPcYEDiWYysLcc6k3mjTMlbP9KyylvRpd4wFtwrT9rw==}
     engines: {node: ^20.17.0 || >=22.9.0}
 
-  mysql2@3.25.0:
-    resolution: {integrity: sha512-uImBgrg4QjhwsTPT345hT0hBV55/QVX14AaO9J2H9qpVck6OCJ6w/j4tARZLdR0O0K91qtoE1C8YfTqg/I3j+A==}
+  mysql2@3.26.4:
+    resolution: {integrity: sha512-BNb7IMf9YLc6sQ0atVCRmFPn0khChpsrsFq9OtmMGfOG8FDGHDP9yHrtniXcsrqGNHpI73Ar22VohguFXhC/0w==}
     engines: {node: '>= 8.0'}
     peerDependencies:
       '@types/node': '>= 8'
@@ -5073,9 +5073,9 @@ snapshots:
       esbuild: 0.25.12
       tsx: 4.23.15
 
-  drizzle-orm@0.45.4(patch_hash=9dd615b3fc671f6c630ff3b1b92da947f57e59e4c371bf2d416f57db794b07fd)(mysql2@3.25.0(@types/node@26.6.11)):
+  drizzle-orm@0.45.4(patch_hash=9dd615b3fc671f6c630ff3b1b92da947f57e59e4c371bf2d416f57db794b07fd)(mysql2@3.26.4(@types/node@26.6.11)):
     optionalDependencies:
-      mysql2: 3.25.0(@types/node@26.6.11)
+      mysql2: 3.26.4(@types/node@26.6.11)
 
   dts-resolver@3.0.0: {}
 
@@ -6057,7 +6057,7 @@ snapshots:
 
   mute-stream@3.0.0: {}
 
-  mysql2@3.25.0(@types/node@26.6.11):
+  mysql2@3.26.4(@types/node@26.6.11):
     dependencies:
       '@types/node': 26.6.11
       aws-ssl-profiles: 1.1.2

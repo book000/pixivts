@@ -43,7 +43,7 @@
   },
   "dependencies": {
     "drizzle-orm": "0.45.4",
-    "mysql2": "3.25.0"
+    "mysql2": "3.26.4"
   },
   "peerDependencies": {
     "@book000/pixivts": "workspace:*"
