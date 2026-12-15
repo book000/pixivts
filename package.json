@@ -19,7 +19,7 @@
     "@semantic-release/release-notes-generator": "14.1.1",
     "@types/node": "26.6.12",
     "conventional-changelog-conventionalcommits": "9.3.1",
-    "eslint": "10.16.0",
+    "eslint": "10.17.0",
     "eslint-plugin-jsdoc": "65.8.0",
     "prettier": "3.10.2",
     "rimraf": "6.1.4",
