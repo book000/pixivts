@@ -213,8 +213,8 @@ importers:
         specifier: 10.17.0
         version: 10.17.0(supports-color@7.2.0)
       eslint-plugin-jsdoc:
-        specifier: 65.8.5
-        version: 65.8.5(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
+        specifier: 65.8.6
+        version: 65.8.6(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
       prettier:
         specifier: 3.10.3
         version: 3.10.3
@@ -2024,8 +2024,8 @@ packages:
     peerDependencies:
       eslint: '>=8'
 
-  eslint-plugin-jsdoc@65.8.5:
-    resolution: {integrity: sha512-Ww1rsvwbrqxbOWluvG8GzfmlqOh7kNugNoA+GJ60gQnEptB55AmB7EEd6vT2/MFUK65JD7ITQlFwmpnJ/nNzHw==}
+  eslint-plugin-jsdoc@65.8.6:
+    resolution: {integrity: sha512-mLoMeuAm4bPEQDBTJrQjN0naWefxQ5fpAlDT+4fV3JSnOxRfmTFT//k4u+mVMrwbYSyDQFefhLSjtlsvfLuQPQ==}
     engines: {node: ^22.22.2 || >=24.15.0}
     peerDependencies:
       eslint: ^7.0.0 || ^8.0.0 || ^9.0.0 || ^10.0.0
@@ -5193,7 +5193,7 @@ snapshots:
       eslint: 10.17.0(supports-color@7.2.0)
       eslint-compat-utils: 0.5.1(eslint@10.17.0(supports-color@7.2.0))
 
-  eslint-plugin-jsdoc@65.8.5(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3):
+  eslint-plugin-jsdoc@65.8.6(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3):
     dependencies:
       '@es-joy/escodegen': 5.0.1
       '@es-joy/jsdoccomment': 1.2.11
