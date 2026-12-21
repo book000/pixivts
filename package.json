@@ -14,7 +14,7 @@
   "devDependencies": {
     "@book000/eslint-config": "1.17.18",
     "@semantic-release/commit-analyzer": "14.0.0",
-    "@semantic-release/exec": "8.0.0",
+    "@semantic-release/exec": "8.0.1",
     "@semantic-release/github": "13.0.0",
     "@semantic-release/release-notes-generator": "15.0.1",
     "@types/node": "26.6.12",
