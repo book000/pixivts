@@ -12,7 +12,7 @@
     "fix": "pnpm -r fix && eslint . --fix"
   },
   "devDependencies": {
-    "@book000/eslint-config": "1.17.18",
+    "@book000/eslint-config": "1.18.23",
     "@semantic-release/commit-analyzer": "14.0.0",
     "@semantic-release/exec": "8.0.1",
     "@semantic-release/github": "13.0.2",
