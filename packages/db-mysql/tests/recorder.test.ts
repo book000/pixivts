@@ -10,6 +10,7 @@ import { vi, describe, it, expect, beforeEach } from 'vitest'
 import { drizzle } from 'drizzle-orm/mysql2'
 import type { ResponseRecord } from '@book000/pixivts'
 import * as schema from '../src/schema'
+import * as migrations from '../src/migrations'
 import {
   addResponse,
   createRecorderBundle,
@@ -43,7 +44,7 @@ vi.mock('mysql2/promise', () => ({
 // ---------------------------------------------------------------------------
 
 /** Minimal valid ResponseRecord fixture. */
-function makeRecord(overrides: Partial<ResponseRecord> = {}): ResponseRecord {
+function makeRecord(): ResponseRecord {
   return {
     method: 'GET',
     endpoint: '/v1/illust/detail',
@@ -54,7 +55,6 @@ function makeRecord(overrides: Partial<ResponseRecord> = {}): ResponseRecord {
     statusCode: 200,
     responseHeaders: '{"content-type":"application/json"}',
     responseBody: '{"illust":{}}',
-    ...overrides,
   }
 }
 
@@ -198,6 +198,27 @@ describe('createResponseRecorder()', () => {
     await bundle.close()
     expect(mockEnd).toHaveBeenCalled()
   })
+
+  it.each([false, true])(
+    'closes the pool and preserves the bootstrap error when cleanup fails: %s',
+    async (cleanupFails) => {
+      const bootstrapError = new Error('bootstrap failed')
+      const bootstrap = vi
+        .spyOn(migrations, 'bootstrapSchema')
+        .mockRejectedValueOnce(bootstrapError)
+      if (cleanupFails) mockEnd.mockRejectedValueOnce(new Error('close failed'))
+
+      await expect(
+        createResponseRecorder({
+          host: 'localhost',
+          database: 'testdb',
+          bootstrap: true,
+        })
+      ).rejects.toBe(bootstrapError)
+      expect(mockEnd).toHaveBeenCalledOnce()
+      bootstrap.mockRestore()
+    }
+  )
 
   it('bootstrap=true executes a CREATE TABLE statement via client.query()', async () => {
     await createResponseRecorder({
