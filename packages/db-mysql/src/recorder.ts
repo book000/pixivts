@@ -190,6 +190,7 @@ export interface RangeOptions {
  */
 export async function getResponses(
   db: DbInstance,
+  // eslint-disable-next-line unicorn/prefer-options-parameter -- public API; an options object would be a breaking change
   filter?: ResponseFilter,
   range?: RangeOptions
 ): Promise<ResponseRow[]> {
