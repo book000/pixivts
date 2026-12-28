@@ -12,10 +12,12 @@ function makeAuth(accessToken = 'test-token'): AuthManager {
   return new AuthManager({ userId: '1', accessToken, refreshToken: 'rt' })
 }
 
-function makeClient(
-  auth: AuthManager = makeAuth(),
-  opts?: ConstructorParameters<typeof HttpClient>[1]
-): HttpClient {
+function makeClient({
+  auth = makeAuth(),
+  ...opts
+}: ConstructorParameters<typeof HttpClient>[1] & {
+  auth?: AuthManager
+} = {}): HttpClient {
   return new HttpClient(auth, { retry: { maxRetries: 2, waitMs: 10 }, ...opts })
 }
 
@@ -140,7 +142,8 @@ describe('HttpClient.get()', () => {
       )
     )
     const bodies: string[] = []
-    const client = makeClient(makeAuth(), {
+    const client = makeClient({
+      auth: makeAuth(),
       onResponse: (record) => {
         bodies.push(record.responseBody)
       },
@@ -254,7 +257,8 @@ describe('429 retry', () => {
           })
       )
     )
-    const client = makeClient(makeAuth(), {
+    const client = makeClient({
+      auth: makeAuth(),
       retry: { maxRetries: 1, waitMs: 0 },
     })
     const r = await client.get('/v1/always-429')
@@ -313,7 +317,7 @@ describe('401 auth refresh', () => {
     )
 
     const auth = makeAuth('old-token')
-    const r = await makeClient(auth).get('/v1/auth-test')
+    const r = await makeClient({ auth }).get('/v1/auth-test')
     expect(r.isOk).toBe(true)
     expect(sawNewToken).toBe(true)
     expect(calls).toBe(2)
@@ -349,7 +353,8 @@ describe('response interceptor', () => {
     )
 
     const records: unknown[] = []
-    const client = makeClient(makeAuth(), {
+    const client = makeClient({
+      auth: makeAuth(),
       onResponse: (rec) => {
         records.push(rec)
       },
@@ -377,7 +382,8 @@ describe('response interceptor', () => {
     )
 
     const records: { requestHeaders: string | null }[] = []
-    const client = makeClient(makeAuth('secret-access-token'), {
+    const client = makeClient({
+      auth: makeAuth('secret-access-token'),
       onResponse: (rec) => {
         records.push(rec)
       },
@@ -402,7 +408,8 @@ describe('response interceptor', () => {
     )
 
     const records: { requestHeaders: string | null }[] = []
-    const client = makeClient(makeAuth('secret-access-token'), {
+    const client = makeClient({
+      auth: makeAuth('secret-access-token'),
       onResponse: (rec) => {
         records.push(rec)
       },
@@ -449,7 +456,8 @@ describe('response interceptor', () => {
     )
 
     const records: { requestHeaders: string | null }[] = []
-    const client = makeClient(makeAuth('old-token'), {
+    const client = makeClient({
+      auth: makeAuth('old-token'),
       onResponse: (rec) => {
         records.push(rec)
       },
@@ -475,7 +483,8 @@ describe('response interceptor', () => {
       )
     )
 
-    const client = makeClient(makeAuth(), {
+    const client = makeClient({
+      auth: makeAuth(),
       onResponse: () => {
         throw new Error('sync interceptor failure')
       },
@@ -492,7 +501,8 @@ describe('response interceptor', () => {
       )
     )
 
-    const client = makeClient(makeAuth(), {
+    const client = makeClient({
+      auth: makeAuth(),
       onResponse: () => Promise.reject(new Error('async interceptor failure')),
     })
 

@@ -2,6 +2,10 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { AuthManager, md5, buildClientHash } from '../src/auth'
 import { PixivAuthError } from '../src/errors'
 
+// U+10FFFF is the highest Unicode code point
+const HIGHEST_CODE_POINT = '\u{10FFFF}'
+const ESC = '\u001B'
+
 describe('md5()', () => {
   // Reference vectors from RFC 1321 and well-known test cases
   it('empty string', () => {
@@ -49,7 +53,7 @@ describe('md5()', () => {
   })
 
   it('highest code point U+10FFFF', () => {
-    expect(md5('\u{10FFFF}')).toBe('317291ce605601732d9d1fe361ca887e')
+    expect(md5(HIGHEST_CODE_POINT)).toBe('317291ce605601732d9d1fe361ca887e')
   })
 })
 
@@ -128,13 +132,13 @@ describe('AuthManager.refresh() failure', () => {
   it('replaces control characters in code and body', async () => {
     const e = (await refreshWith(
       400,
-      JSON.stringify({ error: 'invalid_grant\n[ERROR] forged\x1B[31m\0' })
+      JSON.stringify({ error: `invalid_grant\n[ERROR] forged${ESC}[31m\0` })
     ).catch((error: unknown) => error)) as PixivAuthError
     expect(e.code).toBe('invalid_grant [ERROR] forged [31m ')
     expect(e.message).toBe(
       'Failed to refresh pixiv token: HTTP 400 (invalid_grant [ERROR] forged [31m )'
     )
-    const raw = (await refreshWith(502, 'bad\nline\u001B[0m').catch(
+    const raw = (await refreshWith(502, `bad\nline${ESC}[0m`).catch(
       (error: unknown) => error
     )) as PixivAuthError
     expect(raw.body).toBe('bad line [0m')
