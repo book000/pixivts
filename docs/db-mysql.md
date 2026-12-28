@@ -46,6 +46,7 @@ Options can be passed explicitly or set via environment variables.
 | `user` | `RESPONSE_DB_USERNAME` | — | Database username |
 | `password` | `RESPONSE_DB_PASSWORD` | — | Database password |
 | `database` | `RESPONSE_DB_DATABASE` | — | Database name |
+| `allowPublicKeyRetrieval` | — | `false` | Allow RSA public key retrieval without TLS, needed by some `caching_sha2_password` accounts (`PUBLIC_KEY_RETRIEVAL_NOT_ALLOWED`). Vulnerable to key substitution, so use only on a trusted network |
 | `bootstrap` | — | `false` | Run `CREATE TABLE IF NOT EXISTS` on startup |
 
 Environment variable example:

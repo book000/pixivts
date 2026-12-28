@@ -55,7 +55,10 @@ Connection options can be passed explicitly or fall back to environment variable
 | `user` | `RESPONSE_DB_USERNAME` | — |
 | `password` | `RESPONSE_DB_PASSWORD` | — |
 | `database` | `RESPONSE_DB_DATABASE` | — |
+| `allowPublicKeyRetrieval` | — | `false` |
 | `bootstrap` | — | `false` |
+
+MySQL 8+ accounts using `caching_sha2_password` over a connection without TLS may fail with `PUBLIC_KEY_RETRIEVAL_NOT_ALLOWED`. On a trusted network only, set `allowPublicKeyRetrieval: true`; anyone on the network path could otherwise substitute their own key and recover the password.
 
 ### Query Helpers
 
