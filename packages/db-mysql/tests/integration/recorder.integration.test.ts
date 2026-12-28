@@ -78,7 +78,11 @@ describe.skipIf(SKIP)('db-mysql integration', () => {
 
   beforeAll(async () => {
     // Create recorder with bootstrap=true to ensure the table exists.
-    bundle = await createResponseRecorder({ bootstrap: true })
+    bundle = await createResponseRecorder({
+      bootstrap: true,
+      // The test MySQL server is local and has no TLS configured.
+      allowPublicKeyRetrieval: true,
+    })
 
     // Clean up any leftover rows from a previous run so test counts are stable.
     await bundle.db

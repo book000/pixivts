@@ -39,6 +39,16 @@ export interface ConnectionOptions {
    * Falls back to the `RESPONSE_DB_DATABASE` environment variable.
    */
   database?: string
+
+  /**
+   * Allows fetching the server's RSA public key over a non-TLS connection,
+   * which `caching_sha2_password` / `sha256_password` authentication may need.
+   * Anyone on the network path can substitute their own key and recover the
+   * password, so enable this only on a trusted network.
+   *
+   * @default false
+   */
+  allowPublicKeyRetrieval?: boolean
 }
 
 /**
@@ -74,6 +84,7 @@ export function createDbConnection(opts: ConnectionOptions): {
     timezone: '+09:00',
     supportBigNumbers: true,
     bigNumberStrings: true,
+    allowPublicKeyRetrieval: opts.allowPublicKeyRetrieval ?? false,
   })
 
   // Type assertion required: pnpm's peer-dep resolution for the patched drizzle-orm
